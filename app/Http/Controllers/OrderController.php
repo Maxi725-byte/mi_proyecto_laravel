@@ -37,4 +37,8 @@ class OrderController extends Controller
         $order = Order::where('invoice_number', $request->invoice_number)->first();
         return view('home', compact('order'));
     }
+    public function destroy(Order $order) {
+    $order->delete(); // Esto hace el borrado lógico (SoftDelete)
+    return back();
+}
 }
