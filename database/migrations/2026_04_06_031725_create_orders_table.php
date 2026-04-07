@@ -12,22 +12,18 @@ class CreateOrdersTable extends Migration
      * @return void
      */
     public function up()
-    {
-        Schema::create('orders', function (Blueprint $table) {
-            $table->id();
-            $table->string('invoice_number')->unique(); // Para buscar la orden
-            $table->enum('status', ['proceso', 'en ruta', 'entregado'])->default('proceso');
-            $table->string('process_name')->nullable(); // Nombre del proceso
-            $table->string('evidence_path')->nullable(); // Ruta de la foto
-            
-            // Relación con el usuario (quién creó la orden)
-            // Asegúrate de que la tabla 'users' ya exista
-            $table->foreignId('user_id')->constrained()->onDelete('cascade');
-            
-            $table->softDeletes(); // Para poder archivar órdenes (Borrado lógico)
-            $table->timestamps();
-        });
-    }
+{
+    Schema::create('orders', function (Blueprint $table) {
+        $table->id();
+        $table->string('invoice_number')->unique(); // ESTA ES LA QUE FALTA
+        $table->string('status')->default('proceso');
+        $table->string('process_name')->nullable();
+        $table->string('evidence_path')->nullable();
+        $table->foreignId('user_id')->nullable()->constrained();
+        $table->softDeletes(); // Para el archivado lógico
+        $table->timestamps();
+    });
+}
 
     /**
      * Reverse the migrations.
